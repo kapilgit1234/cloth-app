@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleHub - Clothing Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tshirt"></i>
+                <span>StyleHub</span>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="Search for products, brands and more">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="account-link"><i class="fas fa-user"></i> Account</a>
+                <a href="#" class="nav-cart"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Filter Bar -->
+    <div class="category-bar">
+        <div class="container">
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="Shirts"><i class="fas fa-tshirt"></i> Shirts</button>
+                <button class="category-btn" data-category="Jeans"><i class="fas fa-vest"></i> Jeans</button>
+                <button class="category-btn" data-category="Dresses"><i class="fas fa-female"></i> Dresses</button>
+                <button class="category-btn" data-category="Tops"><i class="fas fa-tshirt"></i> Tops</button>
+                <button class="category-btn" data-category="Sweaters"><i class="fas fa-tshirt"></i> Sweaters</button>
+                <button class="category-btn" data-category="Blazers"><i class="fas fa-vest"></i> Blazers</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        <div class="container">
+            <div class="main-header">
+                <h2>Latest Fashion Collection</h2>
+                <div class="sort-filter">
+                    <select id="sort-by">
+                        <option value="default">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="discount">Best Discount</option>
+                    </select>
+                    <div class="filter-toggle">
+                        <button id="filter-btn"><i class="fas fa-filter"></i> Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Filters Panel -->
+            <div class="filters-panel" id="filters-panel">
+                <div class="filter-section">
+                    <h4>Price Range</h4>
+                    <div class="price-range">
+                        <input type="range" id="price-slider" min="0" max="5000" value="5000">
+                        <div class="price-values">
+                            <span>₹0</span>
+                            <span id="max-price">₹5000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h4>Brand</h4>
+                    <div class="brand-filters">
+                        <label><input type="checkbox" name="brand" value="Urban Classics"> Urban Classics</label>
+                        <label><input type="checkbox" name="brand" value="Fashionista"> Fashionista</label>
+                        <label><input type="checkbox" name="brand" value="Denim Co."> Denim Co.</label>
+                        <label><input type="checkbox" name="brand" value="Style Queen"> Style Queen</label>
+                        <label><input type="checkbox" name="brand" value="Basic Wear"> Basic Wear</label>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h4>Discount</h4>
+                    <div class="discount-filters">
+                        <label><input type="checkbox" name="discount" value="10"> 10% & above</label>
+                        <label><input type="checkbox" name="discount" value="20"> 20% & above</label>
+                        <label><input type="checkbox" name="discount" value="30"> 30% & above</label>
+                    </div>
+                </div>
+                <button class="apply-filters">Apply Filters</button>
+                <button class="clear-filters">Clear All</button>
+            </div>
+
+            <div id="products-container" class="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <div class="page-numbers">
+                    <span class="current-page">1</span> of <span class="total-pages">1</span>
+                </div>
+                <button class="next-page">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Details Modal -->
+    <div class="product-modal" id="product-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image" id="modal-image"></div>
+                <div class="modal-details">
+                    <h3 id="modal-title"></h3>
+                    <div class="modal-brand" id="modal-brand"></div>
+                    <div class="modal-price" id="modal-price"></div>
+                    <div class="modal-category" id="modal-category"></div>
+                    <div class="modal-description">
+                        <h4>Description</h4>
+                        <p id="modal-description-text"></p>
+                        <ul id="modal-features">
+                            <!-- Features will be added by JS -->
+                        </ul>
+                    </div>
+                    <div class="modal-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" id="modal-qty" value="1" min="1" max="10">
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                        <button class="add-to-cart-modal">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button class="buy-now">
+                            <i class="fas fa-bolt"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will appear here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-subtotal">
+                    <span>Subtotal</span>
+                    <span>₹<span id="subtotal-price">0</span></span>
+                </div>
+                <div class="cart-discount">
+                    <span>Discount</span>
+                    <span>-₹<span id="discount-amount">0</span></span>
+                </div>
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span>₹<span id="total-price">0</span></span>
+                </div>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About StyleHub</h4>
+                <p>Your one-stop destination for the latest fashion trends. Quality clothing at affordable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">New Arrivals</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> support@stylehub.com</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+            </div>
+        </div>
+        <p class="copyright">© 2023 StyleHub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
